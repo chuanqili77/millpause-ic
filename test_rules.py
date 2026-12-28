@@ -2,7 +2,6 @@
 import json
 import sys
 import unittest
-from pathlib import Path
 from types import SimpleNamespace
 
 identity = lambda f: f
@@ -23,26 +22,72 @@ class Rules(unittest.TestCase):
         self.c = m.Millpause()
         self.c.records = {}
 
-    def test_unanchored_response(self):
-        gl.nondet.exec_prompt = lambda _: '{"quote":"fabricated","x":"ok"}'
-        with self.assertRaises(ValueError):
-            m.consensus("An actual statement", "test", {"x": ["ok"]})
+        self.owner = m.sender()
+        self.third = "0x" + "3" * 40
 
-    def test_revision_guard(self):
+    def sign(self, address):
+        gl.message.sender_address = address
+
+    def state(self):
+        return json.loads(self.c.inspect_record(self.key))
+
+    def answer(self, finding):
+        def fake(prompt):
+            payload = json.loads(prompt[prompt.index('{"findings"'):])
+            return json.dumps({"finding": finding, "quotes": payload["documents"]})
+        gl.nondet.exec_prompt = fake
+
+    def test_bad_anchor(self):
+        gl.nondet.exec_prompt = lambda _: '{"quotes":["wrong"],"finding":"ok"}'
+        with self.assertRaises(ValueError):
+            m.judge("rule", ["signed note"], {"ok": "ACCEPT"})
+
+    def test_roles(self):
+        with self.assertRaises(ValueError):
+            m.participants(self.other, self.other.upper())
+
+    def test_revision(self):
         self.c.records[self.key] = '{"events":[]}'
         with self.assertRaises(ValueError):
             self.c._load(self.key, 1)
 
-    def test_permutation_invariant(self):
-        stops = [dict(a=0, b=30, cause="blocked"), dict(a=10, b=20, cause="fault"),
-                 dict(a=15, b=35, cause="planned")]
-        result = m.allocate(60, stops)
-        self.assertEqual(result, m.allocate(60, stops[::-1]))
-        self.assertEqual(result["contested"], 20)
-        self.assertEqual(result["minutes"]["fault"], 5)
-        self.assertEqual(sum(result["minutes"].values()), 60)
-        self.assertEqual(result["availability_bp"], 6250)
+    def incident(self, finding):
+        self.c.incident(1, self.other, self.third, 5, 11)
+        self.answer(finding)
+        for i, w in enumerate([self.owner, self.other, self.third]):
+            self.sign(w)
+            self.c.report(self.key, i, "Incident detail " + str(i))
 
-    def test_zero_denominator(self):
-        result = m.allocate(60, [dict(a=0, b=60, cause="planned")])
-        self.assertIsNone(result["availability_bp"])
+    def test_conservation(self):
+        for cost in range(101):
+            for label in ["OP", "MT", "SU", "OP+MT", "MT+SU", "OP+SU", "HOLD"]:
+                self.assertEqual(sum(m.allocate(cost, label).values()), cost)
+        self.assertEqual(m.allocate(55, "OP+MT")["reserve"], 1)
+
+    def test_corroboration(self):
+        self.incident("late")
+        self.c.review(self.key, 3, "New timed loading receipt.")
+        with self.assertRaises(ValueError):
+            self.c.answer(self.key, 4, "Self certification denied.")
+        self.sign(self.other)
+        self.answer("wear")
+        self.c.answer(self.key, 4, "Confirmed feeder seizure.")
+        self.assertEqual(self.state()["allocation"]["MT"], 55)
+        self.assertEqual(self.state()["events"][-1]["delta"]["SU"], -55)
+
+    def test_no_unilateral_close(self):
+        self.incident("unknown")
+        self.c.review(self.key, 3, "")
+        with self.assertRaises(ValueError):
+            self.c.review(self.key, 4, "")
+        self.sign(self.owner)
+        self.c.review(self.key, 4, "")
+        self.sign(self.other)
+        self.c.review(self.key, 5, "")
+        self.assertEqual(self.state()["stage"], "HELD")
+
+    def test_no_duplicate_report(self):
+        self.c.incident(1, self.other, self.third, 5, 11)
+        self.c.report(self.key, 0, "Line failure occurred.")
+        with self.assertRaises(ValueError):
+            self.c.report(self.key, 1, "A different statement.")

@@ -1,199 +1,297 @@
 {
   "network": "Studionet",
-  "address": "0xeC587c5011e78A0c09F33e30B64A1F999128c719",
-  "key": "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
-  "deployment": "0xa749db3377fe900d700f260224e1bc78833dac96a952bed34237f9714188f71e",
+  "address": "0xc175dFF60565d6EB28ccc79C23d1b51353767526",
+  "key": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
+  "deployment": "0x4930d227468c913590b373c06e15fa4172ef8ec48165e194c9a0d76f8308d48c",
   "steps": [
     {
-      "fn": "shift",
+      "fn": "incident",
       "args": [
         1,
-        480
+        "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+        "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1",
+        55,
+        20
       ],
-      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
-      "hash": "0x5b48ebf94f97f6d92bded666e45362c5ba9ad7e77af3ccdcb51c1cb92485698d",
+      "sender": "0x824FD79aBa37d1F6B120d27554e29d29D11B45a2",
+      "hash": "0x51cdf740bad1cb0fee5a1557282dc4a4ce621b3c4d404a56cd73fc0ef22419d9",
       "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
-        "duration": 480,
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "",
+          "",
+          ""
+        ],
         "events": [],
-        "sealed": false,
-        "minutes": {
-          "planned": 0,
-          "fault": 0,
-          "starved": 0,
-          "blocked": 0,
-          "running": 480
+        "stage": "REPORT",
+        "allocation": {
+          "OP": 0,
+          "MT": 0,
+          "SU": 0,
+          "reserve": 1100
         },
-        "contested": 0,
-        "availability_bp": 10000
+        "waivers": []
       }
     },
     {
-      "fn": "log_stop",
+      "fn": "report",
       "args": [
-        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
         0,
-        20,
-        80,
-        "Production halted because the drive motor broke down."
+        "The line stopped because raw stock had not arrived. No fault was visible on the operator panel."
       ],
-      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
-      "hash": "0x096fd7298b187362f050050aaadb74da0a23f63f9b631d475ab7b0de5953857e",
+      "sender": "0x824FD79aBa37d1F6B120d27554e29d29D11B45a2",
+      "hash": "0x9f70f6d742331842be0c73816adcbe66af6c7fcfb6e2eaa49b132def172cbb70",
       "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
-        "duration": 480,
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "The line stopped because raw stock had not arrived. No fault was visible on the operator panel.",
+          "",
+          ""
+        ],
         "events": [
           {
-            "a": 20,
-            "b": 80,
-            "note": "Production halted because the drive motor broke down.",
-            "cause": "fault"
+            "report": 0,
+            "by": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2"
           }
         ],
-        "sealed": false,
-        "minutes": {
-          "planned": 0,
-          "fault": 60,
-          "starved": 0,
-          "blocked": 0,
-          "running": 420
+        "stage": "REPORT",
+        "allocation": {
+          "OP": 0,
+          "MT": 0,
+          "SU": 0,
+          "reserve": 1100
         },
-        "contested": 0,
-        "availability_bp": 8750
+        "waivers": []
       }
     },
     {
-      "fn": "log_stop",
+      "fn": "report",
       "args": [
-        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
         1,
-        50,
-        110,
-        "The line stood idle waiting for raw materials to arrive."
+        "Our inspection indicated a healthy feeder. The receiving log showed a missing shipment."
       ],
-      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
-      "hash": "0x8e28108de3fd4f266b360c92457b41c80abc94bd684915c77f33f7922d423c2c",
+      "sender": "0x4EC1ed13a23F697DfED02853edB090FB129A8da5",
+      "hash": "0xba2069095bf54da9325d8dd9e4c2c676d88ebcf20a69ceb04bea6232728c6518",
       "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
-        "duration": 480,
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "The line stopped because raw stock had not arrived. No fault was visible on the operator panel.",
+          "Our inspection indicated a healthy feeder. The receiving log showed a missing shipment.",
+          ""
+        ],
         "events": [
           {
-            "a": 20,
-            "b": 80,
-            "note": "Production halted because the drive motor broke down.",
-            "cause": "fault"
+            "report": 0,
+            "by": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2"
           },
           {
-            "a": 50,
-            "b": 110,
-            "note": "The line stood idle waiting for raw materials to arrive.",
-            "cause": "starved"
+            "report": 1,
+            "by": "0x4ec1ed13a23f697dfed02853edb090fb129a8da5"
           }
         ],
-        "sealed": false,
-        "minutes": {
-          "planned": 0,
-          "fault": 60,
-          "starved": 30,
-          "blocked": 0,
-          "running": 390
+        "stage": "REPORT",
+        "allocation": {
+          "OP": 0,
+          "MT": 0,
+          "SU": 0,
+          "reserve": 1100
         },
-        "contested": 30,
-        "availability_bp": 8125
+        "waivers": []
       }
     },
     {
-      "fn": "log_stop",
+      "fn": "report",
       "args": [
-        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
         2,
-        10,
-        40,
-        "This period was reserved in advance for scheduled maintenance."
+        "Our dispatch board listed the load as delayed and the line appeared starved."
       ],
-      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
-      "hash": "0xebe7a87907f0339015db148354a32671cd4d8a7412a110c8081d905393b8ee1b",
+      "sender": "0x089b46dC54642C25Dbf7cD480C2b3Ed68ed6dCD1",
+      "hash": "0xe22d4588fd376e37a390525ef04411d09abebde2b035fbe6300744b5bd3c342e",
       "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
-        "duration": 480,
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "The line stopped because raw stock had not arrived. No fault was visible on the operator panel.",
+          "Our inspection indicated a healthy feeder. The receiving log showed a missing shipment.",
+          "Our dispatch board listed the load as delayed and the line appeared starved."
+        ],
         "events": [
           {
-            "a": 20,
-            "b": 80,
-            "note": "Production halted because the drive motor broke down.",
-            "cause": "fault"
+            "report": 0,
+            "by": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2"
           },
           {
-            "a": 50,
-            "b": 110,
-            "note": "The line stood idle waiting for raw materials to arrive.",
-            "cause": "starved"
+            "report": 1,
+            "by": "0x4ec1ed13a23f697dfed02853edb090fb129a8da5"
           },
           {
-            "a": 10,
-            "b": 40,
-            "note": "This period was reserved in advance for scheduled maintenance.",
-            "cause": "planned"
+            "report": 2,
+            "provisional": "SU",
+            "by": "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
           }
         ],
-        "sealed": false,
-        "minutes": {
-          "planned": 30,
-          "fault": 40,
-          "starved": 30,
-          "blocked": 0,
-          "running": 380
+        "stage": "REVIEW",
+        "allocation": {
+          "OP": 0,
+          "MT": 0,
+          "SU": 1100,
+          "reserve": 0
         },
-        "contested": 50,
-        "availability_bp": 8444
+        "waivers": [],
+        "finding": "SU"
       }
     },
     {
-      "fn": "close_shift",
+      "fn": "review",
       "args": [
-        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
-        3
+        "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
+        3,
+        "Signed dock record C7 proves timely delivery. The delay entry referred to another factory. A failed internal feeder motor prevented loading."
       ],
-      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
-      "hash": "0x9a68fa5c00acf77f7e11ec84fb17e54ce0e16032b19b6aa150c9fe162ab3b491",
+      "sender": "0x089b46dC54642C25Dbf7cD480C2b3Ed68ed6dCD1",
+      "hash": "0x93901066cfc27ff2bf4daca8d184470a0a04ab9400d0e9a46c11afa65e36e951",
       "status": "ACCEPTED",
       "result": "FINISHED_WITH_RETURN",
       "state": {
-        "duration": 480,
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "The line stopped because raw stock had not arrived. No fault was visible on the operator panel.",
+          "Our inspection indicated a healthy feeder. The receiving log showed a missing shipment.",
+          "Our dispatch board listed the load as delayed and the line appeared starved."
+        ],
         "events": [
           {
-            "a": 20,
-            "b": 80,
-            "note": "Production halted because the drive motor broke down.",
-            "cause": "fault"
+            "report": 0,
+            "by": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2"
           },
           {
-            "a": 50,
-            "b": 110,
-            "note": "The line stood idle waiting for raw materials to arrive.",
-            "cause": "starved"
+            "report": 1,
+            "by": "0x4ec1ed13a23f697dfed02853edb090fb129a8da5"
           },
           {
-            "a": 10,
-            "b": 40,
-            "note": "This period was reserved in advance for scheduled maintenance.",
-            "cause": "planned"
+            "report": 2,
+            "provisional": "SU",
+            "by": "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+          },
+          {
+            "objection": "Signed dock record C7 proves timely delivery. The delay entry referred to another factory. A failed internal feeder motor prevented loading.",
+            "by": "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
           }
         ],
-        "sealed": true,
-        "minutes": {
-          "planned": 30,
-          "fault": 40,
-          "starved": 30,
-          "blocked": 0,
-          "running": 380
+        "stage": "CHALLENGED",
+        "allocation": {
+          "OP": 0,
+          "MT": 0,
+          "SU": 1100,
+          "reserve": 0
         },
-        "contested": 50,
-        "availability_bp": 8444
+        "waivers": [],
+        "finding": "SU"
+      }
+    },
+    {
+      "fn": "answer",
+      "args": [
+        "0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1",
+        4,
+        "We verified timely delivery against dock record C7. Our teardown confirmed a worn feeder motor alone stopped the line. The first inspection missed it."
+      ],
+      "sender": "0x4EC1ed13a23F697DfED02853edB090FB129A8da5",
+      "hash": "0x931a1e8cb35edc654072d5467396ea3c2a176b44b146ac4c2e5b68e9cd56ae23",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "roles": [
+          "0x824fd79aba37d1f6b120d27554e29d29d11b45a2",
+          "0x4ec1ed13a23f697dfed02853edb090fb129a8da5",
+          "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+        ],
+        "minutes": 55,
+        "rate": 20,
+        "reports": [
+          "The line stopped because raw stock had not arrived. No fault was visible on the operator panel.",
+          "Our inspection indicated a healthy feeder. The receiving log showed a missing shipment.",
+          "Our dispatch board listed the load as delayed and the line appeared starved."
+        ],
+        "events": [
+          {
+            "report": 0,
+            "by": "0x824fd79aba37d1f6b120d27554e29d29d11b45a2"
+          },
+          {
+            "report": 1,
+            "by": "0x4ec1ed13a23f697dfed02853edb090fb129a8da5"
+          },
+          {
+            "report": 2,
+            "provisional": "SU",
+            "by": "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+          },
+          {
+            "objection": "Signed dock record C7 proves timely delivery. The delay entry referred to another factory. A failed internal feeder motor prevented loading.",
+            "by": "0x089b46dc54642c25dbf7cd480c2b3ed68ed6dcd1"
+          },
+          {
+            "exhibit": "We verified timely delivery against dock record C7. Our teardown confirmed a worn feeder motor alone stopped the line. The first inspection missed it.",
+            "revised": "MT",
+            "delta": {
+              "OP": 0,
+              "MT": 1100,
+              "SU": -1100,
+              "reserve": 0
+            },
+            "by": "0x4ec1ed13a23f697dfed02853edb090fb129a8da5"
+          }
+        ],
+        "stage": "FINAL",
+        "allocation": {
+          "OP": 0,
+          "MT": 1100,
+          "SU": 0,
+          "reserve": 0
+        },
+        "waivers": [],
+        "finding": "MT"
       }
     }
   ]

@@ -1,25 +1,30 @@
 # Millpause
 
-[Studionet evidence](evidence.json) · [Contract](contracts/main.py)
+[Contract](contracts/main.py) · [Transaction evidence](evidence.json)
 
-Factory reporting systems often charge the same lost minute to two departments. This primitive accepts prose stoppage reports and recalculates chargeable loss without giving a central analyst authority to recode causes.
+An idle production line could reflect a missing shipment or a feeder that never moved delivered stock. The operator, service team and supplier have competing incentives. None can submit a liability code. A fixed loss stays in reserve until three independent wallets submit their accounts.
 
 ## Integration
 
-Call `shift(number, duration)` for 1–1440 minutes. The opening wallet can add up to 32 reports via `log_stop(key, revision, a, b, note)`. Use half-open minute offsets [a,b) within the shift. Call `close_shift(key, revision)` to freeze totals.
+1. Operations calls `incident(number, maintenance, supplier, minutes, rate)` for one stoppage. Duration is 1–1440 minutes and the agreed rate is 1–10000 accounting units per minute. Check both before signing a report. Open separate records for separate incidents.
+2. Each of the three wallets calls `report(key, revision, note)` once. The last report triggers a chronology review. Validators distinguish an initiating cause from a downstream symptom. Setup and override charge operations (OP). Wear and service omission charge maintenance (MT). Missing or defective deliveries charge the supplier (SU).
+3. Only consume a FINAL allocation. During REVIEW, each party can waive with `review(key, revision, "")`. All three waivers close review. A nonempty objection submitted before waiver freezes the provisional decision for one appeal.
+4. A different party calls `answer(key, revision, exhibit)`. Validators reconsider the five documents together. A material corroborated correction can reverse attribution. The last event stores signed changes per account. Unresolved cases are HELD with the entire amount reserved.
 
-Validators distinguish a scheduled exclusion, local failure, absent inputs and downstream congestion. The sweep partitions time at every endpoint. Planned time wins, followed by fault, starved and blocked. This is an explicit reporting convention. Contested minutes count segments covered by two or more reports once, even for identical causes.
+Joint responsibility splits equally between two named causes. An odd unit remains in reserve. Every allocation sums to minutes times rate and every reassignment delta sums to zero. The sample starts with 55 × 20 units attributed to delayed inputs. A corrected dock record and teardown challenge that reading. This ledger neither transfers assets nor proves authenticity of the exhibits.
 
-Availability in basis points is floor(10000 × running / (duration − planned)), or null if fully excluded. In the sample 380 running minutes over 450 eligible minutes yield 8444. No notes implies assumed uptime. Consumers should check the seal and source records before using totals. This cannot detect omitted stops.
+The last accepted allocation is `{"OP": 0, "MT": 1100, "SU": 0, "reserve": 0}` in stage FINAL.
 
-## Verify or replay
+## Consensus and limits
 
-- Studionet contract `0xeC587c5011e78A0c09F33e30B64A1F999128c719`
-- Record `0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1`
-- Read `inspect_record(key)` for JSON. A missing record returns an empty object.
-- Deploy the exact Python file in GenLayer Studio with no constructor arguments. Replay the methods and positional arguments in evidence.json using fresh wallets. Substitute the creator’s lowercase address followed by / and the chosen number (1–9999) for the key. Replace any nominated address with the second wallet. Revision equals the current length of events.
-- Run `python -m unittest -v` with Python 3.11+ for offline rule tests. These stub the runtime. The evidence file contains real transaction hashes and successive accepted reads from synthetic inputs.
+The adjudication prompt treats signed text as evidence. Each validator must supply a verbatim excerpt from each document and an allowed finding. The contract maps findings to their business effects before strict equality. Different excerpts and reasons can agree when they authorize the same transition. A missing anchor or malformed response fails the write. A valid inconclusive assessment has an explicit state path.
 
-## Trust boundary
+Removing this comparison would give a participant or off-chain operator discretion over the result. Quote checks alone do not prove relevance. Model error, prompt injection and coordinated wallets remain risks. Distinct addresses do not guarantee independent people. This small-group protocol has no timeout. An absent required signer can stall it. Do not submit private information.
 
-A validator checks that a quoted span occurs in the 10–420 character input and that each required field is in its closed vocabulary. Strict consensus compares the ordered semantic values, allowing different supporting spans. Unparseable answers fail the write. Without this step an operator could choose the classification that controls state. The excerpt check alone cannot prove reasoning quality. Model errors and prompt injection remain possible. Keep private information off chain.
+## Reproduce on Studionet
+
+- Contract `0xc175dFF60565d6EB28ccc79C23d1b51353767526`
+- Sample `0x824fd79aba37d1f6b120d27554e29d29d11b45a2/1`
+- Call `inspect_record(key)` to read JSON. Missing keys return an empty object. Use the current events length as revision and refresh after a stale write.
+- Deploy contracts/main.py in GenLayer Studio with no constructor arguments. Replay the ordered calls in evidence.json with separate wallets. Replace the addresses and the sample key with the lowercase creator address followed by / and an unused number from 1 to 9999. Statements take 10–420 characters.
+- The evidence records accepted reads and real transaction hashes from synthetic scenarios. Check finality before relying on a receipt. Run `python -m unittest -v` with Python 3.11+ for offline rule tests. These stub the VM and model.
