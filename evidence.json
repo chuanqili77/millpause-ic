@@ -1,0 +1,200 @@
+{
+  "network": "Studionet",
+  "address": "0xeC587c5011e78A0c09F33e30B64A1F999128c719",
+  "key": "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+  "deployment": "0xa749db3377fe900d700f260224e1bc78833dac96a952bed34237f9714188f71e",
+  "steps": [
+    {
+      "fn": "shift",
+      "args": [
+        1,
+        480
+      ],
+      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
+      "hash": "0x5b48ebf94f97f6d92bded666e45362c5ba9ad7e77af3ccdcb51c1cb92485698d",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "duration": 480,
+        "events": [],
+        "sealed": false,
+        "minutes": {
+          "planned": 0,
+          "fault": 0,
+          "starved": 0,
+          "blocked": 0,
+          "running": 480
+        },
+        "contested": 0,
+        "availability_bp": 10000
+      }
+    },
+    {
+      "fn": "log_stop",
+      "args": [
+        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        0,
+        20,
+        80,
+        "Production halted because the drive motor broke down."
+      ],
+      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
+      "hash": "0x096fd7298b187362f050050aaadb74da0a23f63f9b631d475ab7b0de5953857e",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "duration": 480,
+        "events": [
+          {
+            "a": 20,
+            "b": 80,
+            "note": "Production halted because the drive motor broke down.",
+            "cause": "fault"
+          }
+        ],
+        "sealed": false,
+        "minutes": {
+          "planned": 0,
+          "fault": 60,
+          "starved": 0,
+          "blocked": 0,
+          "running": 420
+        },
+        "contested": 0,
+        "availability_bp": 8750
+      }
+    },
+    {
+      "fn": "log_stop",
+      "args": [
+        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        1,
+        50,
+        110,
+        "The line stood idle waiting for raw materials to arrive."
+      ],
+      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
+      "hash": "0x8e28108de3fd4f266b360c92457b41c80abc94bd684915c77f33f7922d423c2c",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "duration": 480,
+        "events": [
+          {
+            "a": 20,
+            "b": 80,
+            "note": "Production halted because the drive motor broke down.",
+            "cause": "fault"
+          },
+          {
+            "a": 50,
+            "b": 110,
+            "note": "The line stood idle waiting for raw materials to arrive.",
+            "cause": "starved"
+          }
+        ],
+        "sealed": false,
+        "minutes": {
+          "planned": 0,
+          "fault": 60,
+          "starved": 30,
+          "blocked": 0,
+          "running": 390
+        },
+        "contested": 30,
+        "availability_bp": 8125
+      }
+    },
+    {
+      "fn": "log_stop",
+      "args": [
+        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        2,
+        10,
+        40,
+        "This period was reserved in advance for scheduled maintenance."
+      ],
+      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
+      "hash": "0xebe7a87907f0339015db148354a32671cd4d8a7412a110c8081d905393b8ee1b",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "duration": 480,
+        "events": [
+          {
+            "a": 20,
+            "b": 80,
+            "note": "Production halted because the drive motor broke down.",
+            "cause": "fault"
+          },
+          {
+            "a": 50,
+            "b": 110,
+            "note": "The line stood idle waiting for raw materials to arrive.",
+            "cause": "starved"
+          },
+          {
+            "a": 10,
+            "b": 40,
+            "note": "This period was reserved in advance for scheduled maintenance.",
+            "cause": "planned"
+          }
+        ],
+        "sealed": false,
+        "minutes": {
+          "planned": 30,
+          "fault": 40,
+          "starved": 30,
+          "blocked": 0,
+          "running": 380
+        },
+        "contested": 50,
+        "availability_bp": 8444
+      }
+    },
+    {
+      "fn": "close_shift",
+      "args": [
+        "0x81b5c10a6e2634fe454090da1b52a56e1b17deb6/1",
+        3
+      ],
+      "sender": "0x81B5C10a6e2634FE454090dA1b52a56e1B17DEB6",
+      "hash": "0x9a68fa5c00acf77f7e11ec84fb17e54ce0e16032b19b6aa150c9fe162ab3b491",
+      "status": "ACCEPTED",
+      "result": "FINISHED_WITH_RETURN",
+      "state": {
+        "duration": 480,
+        "events": [
+          {
+            "a": 20,
+            "b": 80,
+            "note": "Production halted because the drive motor broke down.",
+            "cause": "fault"
+          },
+          {
+            "a": 50,
+            "b": 110,
+            "note": "The line stood idle waiting for raw materials to arrive.",
+            "cause": "starved"
+          },
+          {
+            "a": 10,
+            "b": 40,
+            "note": "This period was reserved in advance for scheduled maintenance.",
+            "cause": "planned"
+          }
+        ],
+        "sealed": true,
+        "minutes": {
+          "planned": 30,
+          "fault": 40,
+          "starved": 30,
+          "blocked": 0,
+          "running": 380
+        },
+        "contested": 50,
+        "availability_bp": 8444
+      }
+    }
+  ]
+}
